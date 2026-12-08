@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model SystemConfig {
+  id                Int      @id @default(1)
+  siteTitle         String   @default("نموذج تعبئة طلب")
+  firstAdminEmail   String   @default("alnajjarmojaed035@gmail.com")
+  adminPasswordHash String
+  updatedAt         DateTime @updatedAt
+}
+
+model PasswordResetOtp {
+  id        Int      @id @default(autoincrement())
+  codeHash  String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AdminDevice {
+  id               Int      @id @default(autoincrement())
+  deviceIdentifier String   @unique
+  deviceName       String
+  deviceType       String
+  rank             String   @default("ASSISTANT_6")
+  isOnline         Boolean  @default(false)
+  sessionTokenHash String?
+  lastActiveAt     DateTime @default(now())
+  createdAt        DateTime @default(now())
+}
+
+model LoginRequest {
+  id               Int      @id @default(autoincrement())
+  deviceIdentifier String
+  deviceName       String
+  deviceType       String
+  approvalToken    String   @unique
+  status           String   @default("PENDING")
+  assignedRank     String   @default("ASSISTANT_6")
+  expiresAt        DateTime
+  createdAt        DateTime @default(now())
+}
+
+model RankPermission {
+  rank                String  @id
+  canEditFields       Boolean @default(true)
+  canManageColors     Boolean @default(true)
+  canManageDesigns    Boolean @default(true)
+  canManageFabrics    Boolean @default(true)
+  canManageGraduation Boolean @default(true)
+  canManageSettings   Boolean @default(false)
+  canViewOrders       Boolean @default(true)
+}
+
+model ColorOption {
+  id          Int      @id @default(autoincrement())
+  name        String
+  hexCode     String
+  imageUrl    String?
+  isAvailable Boolean  @default(true)
+  isRainbow   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model FabricOption {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  partTarget  String   @default("BOTH")
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model DesignCategory {
+  id        Int          @id @default(autoincrement())
+  code      String       @unique
+  name      String?
+  maxItems  Int          @default(100)
+  items     DesignItem[]
+  createdAt DateTime     @default(now())
+}
+
+model DesignItem {
+  id         Int            @id @default(autoincrement())
+  categoryId Int
+  category   DesignCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  number     Int
+  title      String?
+  imageUrl   String
+  createdAt  DateTime       @default(now())
+
+  @@unique([categoryId, number])
+}
+
+model CustomField {
+  id          Int      @id @default(autoincrement())
+  target      String
+  label       String
+  fieldKey    String
+  fieldType   String
+  optionsJson String?
+  extraPrice  Float    @default(0)
+  isRequired  Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  orderIndex  Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model OrderDraft {
+  id         Int      @id @default(autoincrement())
+  draftToken String   @unique
+  orderType  String
+  dataJson   String
+  updatedAt  DateTime @updatedAt
+}
+
+model Order {
+  id            Int      @id @default(autoincrement())
+  orderNumber   String   @unique
+  orderType     String
+  customerName  String
+  customerPhone String
+  detailsJson   String
+  totalPrice    Float
+  status        String   @default("NEW")
+  createdAt     DateTime @default(now())
+}

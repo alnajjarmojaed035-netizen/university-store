@@ -1,0 +1,8 @@
+{
+  "name": "university-store-root",
+  "private": true,
+  "scripts": {
+    "render-build": "cd client && npm install && npm run build && cd ../server && npm install && npx prisma generate",
+    "start": "cd server && npx prisma db push && node prisma/seed.js && node src/index.js"
+  }
+}

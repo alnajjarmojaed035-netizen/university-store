@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  }
+}
+
+.navy-card {
+  @apply bg-white border border-navy-900/15 rounded-2xl shadow-sm;
+}
+
+.navy-btn {
+  @apply bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl px-5 py-2.5 transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.navy-input {
+  @apply w-full border border-slate-300 focus:border-navy-600 focus:ring-2 focus:ring-navy-600/20 rounded-xl px-3.5 py-2.5 outline-none bg-white text-slate-800 transition;
+}
