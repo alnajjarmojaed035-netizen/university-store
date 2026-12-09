@@ -1,8 +1,22 @@
 {
-  "name": "university-store-root",
+  "name": "university-store",
   "private": true,
   "scripts": {
-    "render-build": "cd client && npm install && npm run build && cd ../server && npm install && npx prisma generate",
-    "start": "cd server && npx prisma db push && node prisma/seed.js && node src/index.js"
+    "build": "cd client && npm install && npm run build && cd .. && npm install && npx prisma generate --schema=server/prisma/schema.prisma",
+    "start": "node server/src/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.13",
+    "@prisma/client": "^5.14.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.14.0"
   }
 }
