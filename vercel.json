@@ -11,5 +11,10 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{server/**,node_modules/.prisma/**,node_modules/@prisma/**}"
+    }
+  }
 }
