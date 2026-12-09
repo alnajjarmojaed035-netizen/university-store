@@ -789,7 +789,7 @@ app.patch('/api/admin/orders/:id', requireAuth, requirePermission('canViewOrders
 
 const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');
 if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist));
+  (clientDapp.use(express.staticist));
   app.get('*', (req, res) => {
     if (!req.path.startsWith('/api') && !req.path.startsWith('/uploads')) {
       res.sendFile(path.join(clientDist, 'index.html'));
